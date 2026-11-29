@@ -25,4 +25,8 @@ const bikes = [
   "aprilia rs 125",
 ];
 
-export { cars, bikes };
+const imgs = {
+  logo: "src/assets/hero.png",
+};
+
+export { cars, bikes, imgs };
