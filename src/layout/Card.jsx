@@ -1,6 +1,4 @@
-// export default function Card(props) {
-export default function Card({ course, duration = 1, trainer, details }) {
-  //   console.log(props);
+export default function Card({ course="", duration = 1, trainer="", details="" }) {  
 
   return (
     <section className="card shadow">
@@ -11,6 +9,7 @@ export default function Card({ course, duration = 1, trainer, details }) {
         <p>Duration: {duration} months</p>
         <p>Trainer: {trainer}</p>
         <p>{details}</p>
+        {/* <p>{x}</p> */}
       </div>
     </section>
   );
