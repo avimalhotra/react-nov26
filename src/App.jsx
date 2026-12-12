@@ -4,49 +4,61 @@ import Footer from "./layout/Footer";
 // import { cars, bikes, imgs } from "./data";
 import Card from "./layout/Card";
 import {useState, useEffect} from "react";
-import Conditions from "./layout/Ifelse";
+// import Conditions from "./layout/Ifelse";
 
 
 export default function App() {
 
-  const [counter, setCounter] = useState(0);
+  const [counter, setCounter] = useState(1);
+  // const [name, setName] = useState("");
+  // const [email, setEmail] = useState("");
+  // const [age, setAge] = useState(0);
+  const [form, setForm] = useState({name:"", email:"", age:0});
+  const [cars,setCars]=useState([]);
 
-  const admin=false;
-
-  useEffect(()=>{
-    console.log("use Effect");
-  },[]);
-
-  const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  // const d2=days.filter(i=>i.length==6);
-  // console.log( d2 );
+  // console.log(counter);
   
 
-  const cars=[
-    {id:1, name:"swift", price:800000},
-    {id:2, name:"baleno", price:900000},
-    {id:3, name:"dzire", price:920000},
-    {id:4, name:"creta", price:1500000},
-    {id:5, name:"scorpio", price:2000000},
-    {id:6, name:"thar", price:1500000}
-  ];
-  // const c2=cars.filter(i=>i.price<1000000);
-  // console.log( c2 );
+  // useEffect(()=>{
+  //   console.log("use Effect");
+  // },[]);
 
-  // const total=cars.reduce((x,y)=>x + y.price, 0);
-  // console.log( total );
-  
+  function double(){
+      // counter=counter+counter;                 // error
+      setCounter(counter*2);             // recommended
+
+      // setCounter(counter+1);
+      // setCounter(counter+2);
+      // setCounter(counter+3);
+
+      // setCounter(counter=>counter+1);
+      // setCounter(counter=>counter+2);
+    }
+
+    function updateForm(e){
+        
+      const {name,value}=e.target;
+
+      setForm({ ...form,[name]:value});
+
+    }
+
+    
+
+    function updateCars(e){
+      e.preventDefault();
+
+      const newcar= e.target.car.value;
+     
+      if(!cars.includes(newcar)){ setCars([...cars, newcar ]) }
+
+      
+    }
+    
+    
+    
 
 
-  const phone={ brand:"Apple", model:"Iphone 15", price:150000, color:"Black" };
-
-
-  // function sayHi(){console.log("Hello")}
-  // function sayHi(x=""){console.log(`Hello ${x}`)}
-
-  // const x=4;
-  // if(x%4==0){ return <div>EVEN</div>  }
-  
 
   return (
     <div className="container-xxl">
@@ -55,14 +67,12 @@ export default function App() {
         <h2>Main</h2>
         <p>Paragraph</p>
 
-        
-           <p>{ admin ? "Hello Admin" : "Hello User" }</p>
 
-           { admin && <p>Hello Admin 2</p> }
         
         {/* <button className="btn btn-info" onClick={ sayHi }>sayHi</button> */}
         {/* <button className="btn btn-info" onClick={ ()=>sayHi("avi") }>sayHi</button> */}
 
+        <button className="btn btn-info mx-3" onClick={double}>Double</button>
         <button className="btn btn-info mx-3" onClick={()=>setCounter(counter+1)}>Increment</button>
         <button className="btn btn-info mx-3" onClick={()=>setCounter(counter-1)}>Decrement</button>
         <button className="btn btn-info mx-3" onClick={()=>setCounter(0)}>Reset</button>
@@ -70,53 +80,33 @@ export default function App() {
 
         <hr />
 
-        <h3>Rendering List</h3>
+        {/* <label>Name: <input type="text" value={name} onChange={e=>setName(e.target.value)} /></label> */}
+        {/* <label>Email: <input type="email" value={email}  onChange={e=>setEmail(e.target.value)}/></label> */}
+        {/* <label>Age: <input type="number" value={age}  onChange={e=>setAge(e.target.valueAsNumber)}/></label> */}
+        
+        <label>Name: <input type="text" name="name" value={form.name} onChange={updateForm} /></label>
+        <label>Email: <input type="email" name="email" value={form.email} onChange={updateForm} /></label>
+        <label>Age: <input type="number" name="age" value={form.age} onChange={updateForm} /></label>
 
+        <p>Name: {form.name}</p>
+        <p>Email: {form.email}</p>
+        <p>Age: {form.age}</p>
+      
+        <hr />
+        <button className="btn btn-primary" onClick={updateCars}>Array</button>
+        <hr />
+
+        <form onSubmit={updateCars}>
+          <label>Search: <input type="search" name="car" required /></label> <button>Add Car</button>
+        </form>
         <ol>
             {
-              days.map((elem,ind)=>(
+              cars.map((elem,ind)=>(
                 <li key={ind}>{elem}</li>
               ))
             }
         </ol>
 
-        <table className="table table-bordered border-primary">
-          <thead>
-            <tr>
-              <th>S No</th>
-              <th>Name</th>
-              <th>Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              cars.map(elem=>(
-                <tr key={elem.id}>
-                  <td>{elem.id}</td>
-                  <td>{elem.name}</td>
-                  <td>{elem.price}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-
-        <ol>
-            {
-              // Object.entries(phone).map((elem,ind)=>(
-              //     <li key={ind}>{elem[0]} - {elem[1]}</li>
-              // ))
-              Object.entries(phone).map(([key,val],ind)=>(
-                  <li key={ind}>{key} - {val}</li>
-              ))
-            }
-        </ol>
-
-        <hr />
-
-        <Conditions role="editor"></Conditions>
-        
-        <hr />
         <article>
           <h2 className="my-3 text-center">Our Courses</h2>
           <div className="row">

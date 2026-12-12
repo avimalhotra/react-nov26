@@ -1,5 +1,8 @@
 export default function Card({ course="", duration = 1, trainer="", details="" }) {  
 
+  // console.log("card");
+  
+
   return (
     <section className="card shadow">
       <div className="card-body">
@@ -9,7 +12,6 @@ export default function Card({ course="", duration = 1, trainer="", details="" }
         <p>Duration: {duration} months</p>
         <p>Trainer: {trainer}</p>
         <p>{details}</p>
-        {/* <p>{x}</p> */}
       </div>
     </section>
   );
