@@ -3,62 +3,18 @@ import Footer from "./layout/Footer";
 // import logo from "./assets/hero.png";
 // import { cars, bikes, imgs } from "./data";
 import Card from "./layout/Card";
-import {useState, useEffect} from "react";
+import {useState, useRef} from "react";
 // import Conditions from "./layout/Ifelse";
+import FetchAPI from "./layout/FetchApi";
 
 
 export default function App() {
 
-  const [counter, setCounter] = useState(1);
-  // const [name, setName] = useState("");
-  // const [email, setEmail] = useState("");
-  // const [age, setAge] = useState(0);
-  const [form, setForm] = useState({name:"", email:"", age:0});
-  const [cars,setCars]=useState([]);
+  const [counter, setCounter] = useState(0);
+  const [counter2, setCounter2] = useState(0);
+  const [showcomp,setShowcomp]=useState(false);
 
-  // console.log(counter);
   
-
-  // useEffect(()=>{
-  //   console.log("use Effect");
-  // },[]);
-
-  function double(){
-      // counter=counter+counter;                 // error
-      setCounter(counter*2);             // recommended
-
-      // setCounter(counter+1);
-      // setCounter(counter+2);
-      // setCounter(counter+3);
-
-      // setCounter(counter=>counter+1);
-      // setCounter(counter=>counter+2);
-    }
-
-    function updateForm(e){
-        
-      const {name,value}=e.target;
-
-      setForm({ ...form,[name]:value});
-
-    }
-
-    
-
-    function updateCars(e){
-      e.preventDefault();
-
-      const newcar= e.target.car.value;
-     
-      if(!cars.includes(newcar)){ setCars([...cars, newcar ]) }
-
-      
-    }
-    
-    
-    
-
-
 
   return (
     <div className="container-xxl">
@@ -67,47 +23,25 @@ export default function App() {
         <h2>Main</h2>
         <p>Paragraph</p>
 
+        <hr />
 
-        
-        {/* <button className="btn btn-info" onClick={ sayHi }>sayHi</button> */}
-        {/* <button className="btn btn-info" onClick={ ()=>sayHi("avi") }>sayHi</button> */}
-
-        <button className="btn btn-info mx-3" onClick={double}>Double</button>
-        <button className="btn btn-info mx-3" onClick={()=>setCounter(counter+1)}>Increment</button>
-        <button className="btn btn-info mx-3" onClick={()=>setCounter(counter-1)}>Decrement</button>
-        <button className="btn btn-info mx-3" onClick={()=>setCounter(0)}>Reset</button>
-        <output className="ms-3">{counter}</output>
+        <FetchAPI></FetchAPI>
 
         <hr />
 
-        {/* <label>Name: <input type="text" value={name} onChange={e=>setName(e.target.value)} /></label> */}
-        {/* <label>Email: <input type="email" value={email}  onChange={e=>setEmail(e.target.value)}/></label> */}
-        {/* <label>Age: <input type="number" value={age}  onChange={e=>setAge(e.target.valueAsNumber)}/></label> */}
-        
-        <label>Name: <input type="text" name="name" value={form.name} onChange={updateForm} /></label>
-        <label>Email: <input type="email" name="email" value={form.email} onChange={updateForm} /></label>
-        <label>Age: <input type="number" name="age" value={form.age} onChange={updateForm} /></label>
+          <div className="form-check form-switch">
+            <input onChange={(e)=>setShowcomp(e.target.checked)} className="form-check-input" type="checkbox" role="switch" id="switchCheckChecked" />
+            <label className="form-check-label" htmlFor="switchCheckChecked">Show Component</label>
+            
+          </div>
 
-        <p>Name: {form.name}</p>
-        <p>Email: {form.email}</p>
-        <p>Age: {form.age}</p>
-      
-        <hr />
-        <button className="btn btn-primary" onClick={updateCars}>Array</button>
-        <hr />
+          {
+            showcomp && <Card course="Node JS" trainer="Avinash" duration={3} details="Node JS with Express JS and MongoDB"></Card>
+          }
 
-        <form onSubmit={updateCars}>
-          <label>Search: <input type="search" name="car" required /></label> <button>Add Car</button>
-        </form>
-        <ol>
-            {
-              cars.map((elem,ind)=>(
-                <li key={ind}>{elem}</li>
-              ))
-            }
-        </ol>
 
-        <article>
+
+        {/* <article>
           <h2 className="my-3 text-center">Our Courses</h2>
           <div className="row">
             <div className="col-md-6">
@@ -127,7 +61,7 @@ export default function App() {
               ></Card>
             </div>
           </div>
-        </article>
+        </article> */}
       </main>
       <Footer></Footer>
     </div>

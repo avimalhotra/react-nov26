@@ -1,6 +1,18 @@
+import {useEffect} from "react";
+
 export default function Card({ course="", duration = 1, trainer="", details="" }) {  
 
-  // console.log("card");
+  
+  useEffect(()=>{
+      console.log("effect in card");
+       const id = setInterval(() => {
+          console.log(new Date().toLocaleString());
+    }, 1000);
+
+    return ()=>clearInterval(id);                   // cleanup
+
+  },[])
+
   
 
   return (
