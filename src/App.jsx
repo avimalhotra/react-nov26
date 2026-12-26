@@ -10,10 +10,11 @@ import FetchAPI from "./layout/FetchApi";
 
 export default function App() {
 
-  const [counter, setCounter] = useState(0);
-  const [counter2, setCounter2] = useState(0);
   const [showcomp,setShowcomp]=useState(false);
-
+  const [trainer,setTrainer]=useState("Avinash Malhotra");
+  const items = [{ price: 10 }, { price: 20 }, { price: 30 }];
+  const total=items.reduce((prev,next)=>prev + next.price,0);
+  
   
 
   return (
@@ -22,10 +23,12 @@ export default function App() {
       <main>
         <h2>Main</h2>
         <p>Paragraph</p>
+        <p>Trainer: {trainer}</p>
+         <label>Trainer: <input type="text" value={trainer} onChange={e=>setTrainer(e.target.value)} /></label>
 
-        <hr />
 
-        <FetchAPI></FetchAPI>
+
+        {/* <FetchAPI></FetchAPI> */}
 
         <hr />
 
@@ -41,14 +44,15 @@ export default function App() {
 
 
 
-        {/* <article>
+        { <article>
           <h2 className="my-3 text-center">Our Courses</h2>
           <div className="row">
             <div className="col-md-6">
               <Card
                 course="React"
                 duration={4}
-                trainer="Avinash"
+                trainer={trainer}
+                updateTrainer={setTrainer}
                 details="React is a frontend library"
               ></Card>
             </div>
@@ -56,12 +60,13 @@ export default function App() {
               <Card
                 course="Angular"
                 duration={3}
-                trainer="Avinash"
+                trainer={trainer}
+                updateTrainer={setTrainer}
                 details="Angular is a Web Framework"
               ></Card>
             </div>
           </div>
-        </article> */}
+        </article> }
       </main>
       <Footer></Footer>
     </div>

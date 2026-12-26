@@ -1,17 +1,17 @@
 import {useEffect} from "react";
 
-export default function Card({ course="", duration = 1, trainer="", details="" }) {  
+export default function Card({ course="", duration = 1, trainer="", updateTrainer, details="" }) {  
 
   
-  useEffect(()=>{
-      console.log("effect in card");
-       const id = setInterval(() => {
-          console.log(new Date().toLocaleString());
-    }, 1000);
+  // useEffect(()=>{
+  //     console.log("effect in card");
+  //      const id = setInterval(() => {
+  //         console.log(new Date().toLocaleString());
+  //   }, 1000);
 
-    return ()=>clearInterval(id);                   // cleanup
+  //   return ()=>clearInterval(id);                   // cleanup
 
-  },[])
+  // },[])
 
   
 
@@ -24,6 +24,7 @@ export default function Card({ course="", duration = 1, trainer="", details="" }
         <p>Duration: {duration} months</p>
         <p>Trainer: {trainer}</p>
         <p>{details}</p>
+        <label>Trainer: <input type="text" value={trainer} onChange={e=>updateTrainer(e.target.value)} /></label>
       </div>
     </section>
   );

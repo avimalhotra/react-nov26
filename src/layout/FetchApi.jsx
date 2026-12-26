@@ -1,45 +1,68 @@
-import {useState,useEffect} from "react";
+import {useState,useEffect,useRef} from "react";
 
 export default function FetchAPI(){
 
      const [cars,setCars]=useState([]);
      const [error,setError]=useState(false);
      const [loading,setLoading]=useState(true);
-     const [sort,setSort]=useState("");
-  
-     async function fetchCars(){
+     const [sort,setSort]=useState({key:"",asc:-1});
+     const chkref=useRef("");
+
+     useEffect(()=>{
+          async function fetchCars(){
 
          try{
                const res=await fetch(`https://techaltum.com/node/api`);
                if(!res.ok){ throw new Error(res.status) }
                const data=await res.json();
                setCars([...data]);
-         }
-         catch(err){
+          }
+          catch(err){
                setError(err);
-         }
-         finally{
+          }
+          finally{
                setLoading(false);
-         }
-          
-     }
+          }
+               
+          }
+          fetchCars();
+     },[]);
 
-     useEffect(()=>{fetchCars()},[]);
 
-
-     function sortCars(e){
+     function sortCars(e){                   // change dropdown
           const srt= e.target.value;
-          setSort(srt);
+
+          chkref.current.disabled=false;
+          
+          setSort({...sort,key:srt});
           
           cars.sort((a,b)=>{
-               if( a[srt]<b[srt]  ){ return -1 }
-               if( a[srt]<b[srt] ){ return 1 } 
+               if( a[srt]<b[srt] ){ return -1 }
+               else{ return 1 } 
           });
+     }
 
+     function highToLow(chk){                // change low to hoig
+          if(chk){
+               setSort({...sort,asc:1});
+               cars.sort((a,b)=>{
+               if( a[sort.key]<b[sort.key] ){ return 1 }
+                    else{ return -1 } 
+               });
+          }
+          else{
+               setSort({...sort,asc:-1});
+               cars.sort((a,b)=>{
+               if( a[sort.key]<b[sort.key] ){ return -1 }
+                    else{ return 1 } 
+               });
+          }
+
+
+          
      }
 
  
-          
 
      return (
           <>
@@ -51,13 +74,13 @@ export default function FetchAPI(){
                     </div>
                     <div className="col-sm-3">
                          <div className="d-flex align-items-center">
-                             
-                              <select className="form-select w-50" value={sort} onChange={sortCars}>
+                              <select className="form-select w-50" value={sort.key} onChange={sortCars}>
                                    <option value="" disabled>--Choose Sort--</option>
                                    <option value="name">Name</option>
                                    <option value="type">Type</option>
                                    <option value="price">Price</option>
                               </select>
+                              <label className="ms-2"><input ref={chkref} disabled onChange={e=>highToLow(e.target.checked)} className="mx-2" type="checkbox" /> High To Low </label>
                          </div>
                     </div>
               </div>
