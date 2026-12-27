@@ -1,4 +1,6 @@
-import {useState,useEffect,useRef} from "react";
+import {useState,useEffect,useRef,useContext} from "react";
+import { ThemeContext } from "../context";
+
 
 export default function FetchAPI(){
 
@@ -7,6 +9,7 @@ export default function FetchAPI(){
      const [loading,setLoading]=useState(true);
      const [sort,setSort]=useState({key:"",asc:-1});
      const chkref=useRef("");
+     const mode=useContext(ThemeContext);
 
      useEffect(()=>{
           async function fetchCars(){
@@ -57,8 +60,6 @@ export default function FetchAPI(){
                     else{ return 1 } 
                });
           }
-
-
           
      }
 
@@ -71,6 +72,7 @@ export default function FetchAPI(){
                           <h2>Cars API</h2>
                          <p> { loading && "Loading..." } { !loading && "Data received" }</p>
                          <p>{ error && "Error found" } </p>
+                         <p>Theme: {mode}</p>
                     </div>
                     <div className="col-sm-3">
                          <div className="d-flex align-items-center">

@@ -1,4 +1,4 @@
-import {useEffect} from "react";
+import SubCardComp from "./SubCard";
 
 export default function Card({ course="", duration = 1, trainer="", updateTrainer, details="" }) {  
 
@@ -25,6 +25,9 @@ export default function Card({ course="", duration = 1, trainer="", updateTraine
         <p>Trainer: {trainer}</p>
         <p>{details}</p>
         <label>Trainer: <input type="text" value={trainer} onChange={e=>updateTrainer(e.target.value)} /></label>
+        
+        <hr />
+        <SubCardComp></SubCardComp>
       </div>
     </section>
   );
